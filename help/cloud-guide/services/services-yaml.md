@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # 配置服务
@@ -235,6 +235,10 @@ mysql:
 ### 升级已安装的服务版本
 
 您可以通过更新`services.yaml`文件中的服务配置来升级已安装的服务版本。
+
+>[!IMPORTANT]
+>
+>在云基础架构上的Adobe Commerce上，无法直接将MariaDB从版本10.4升级到11.4。 首先从10.4升级到10.11，然后从10.11升级到11.4。 第一次升级使用`type: mysql:10.11`，第二次升级使用`type: mysql:11.4`。 等待每个部署完成，然后[验证服务版本](#service-relationships)，然后再继续下一次升级。
 
 1. 更改`.magento/services.yaml`文件中服务的[`type`](#type)值：
 
